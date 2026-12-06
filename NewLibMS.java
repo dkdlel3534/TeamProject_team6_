@@ -178,4 +178,25 @@ public class NewLibMS
             }
         }
     }
+
+    /**
+     * 반납 가능한 책 목록을 출력하는 메소드
+     */
+    public void displayBooksOnLoan()
+    {
+        TreeSet<Book> bookSet = bookDB.getBookSet();
+
+        if (bookSet.isEmpty()) {
+            System.out.println("등록된 책이 없습니다.");
+            return;
+        }
+        boolean result = false;
+
+        for (Book book : bookSet) {
+            if (book.check() == false) {
+                book.display();
+                result = true;
+            }
+        }
+    }
 }
