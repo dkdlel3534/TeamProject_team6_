@@ -21,7 +21,7 @@ public class NewLibMS
      * @param bookID 도서 등록번호
      * @param stID 이용자 학번
      */
-    public void borrowBook(int bookID, String stID)
+    public void borrowBook(String bookID, String stID)
     {
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
@@ -64,7 +64,7 @@ public class NewLibMS
      * @param title 도서 제목
      * @param author 도서 작가
      */
-    public void registerNewBook(int bookID, String title, String author)
+    public void registerNewBook(String bookID, String title, String author)
     {
         boolean resultBookID = bookDB.check(bookID);
 
@@ -109,7 +109,7 @@ public class NewLibMS
      *
      * @param bookID 책 등록번호
      */
-    public void returnBook(int bookID)
+    public void returnBook(String bookID)
     {
         Book book = bookDB.search(bookID);
 
@@ -152,7 +152,7 @@ public class NewLibMS
         loan.disconnect(book);
         loan.disconnect(user);
 
-        loanDB.delete(loan);
+        loanDB.delete(bookID);
 
         System.out.println("도서 반납이 완료되었습니다.");
     }
@@ -169,12 +169,9 @@ public class NewLibMS
             return;
         }
 
-        boolean result = false;
-
         for (Book book : bookSet) {
             if (book.check() == true) {
                 book.display();
-                result = true;
             }
         }
     }
@@ -190,12 +187,10 @@ public class NewLibMS
             System.out.println("등록된 책이 없습니다.");
             return;
         }
-        boolean result = false;
 
         for (Book book : bookSet) {
             if (book.check() == false) {
                 book.display();
-                result = true;
             }
         }
     }

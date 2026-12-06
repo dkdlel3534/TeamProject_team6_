@@ -9,7 +9,7 @@ public class Book
 {
     private String title;
     private String author;
-    int bookID;
+    String bookID;
     Loan loan;
 
     /**
@@ -19,7 +19,7 @@ public class Book
      * @param title 도서 제목
      * @param author 도서 작가
      */
-    public Book(int bookID, String title, String author)
+    public Book(String bookID, String title, String author)
     {
         this.bookID = bookID;
         this.title = title;

@@ -9,7 +9,7 @@ import java.util.Comparator;
  */
 public class BookDB
 {
-    private TreeSet<Book> bookSet = new TreeSet<>(Comparator.comparingInt(book -> book.bookID));
+    private TreeSet<Book> bookSet = new TreeSet<>(Comparator.comparingInt(book -> Integer.parseInt(book.bookID)));
 
     /**
      * 책 등록번호 검색 메소드
@@ -17,10 +17,10 @@ public class BookDB
      * @param bookID 도서 등록번호
      * @return Book 검색된 도서 객체
      */
-    public Book search(int bookID)
+    public Book search(String bookID)
     {
         for (Book book : bookSet) {
-            if (book.bookID == bookID) {
+            if (book.bookID.equals(bookID)) {
                 return book;
             }
         }
@@ -34,7 +34,7 @@ public class BookDB
      * @param bookID 도서 등록번호
      * @return 등록 여부 (true: 등록됨, false: 미등록)
      */
-    public boolean check(int bookID)
+    public boolean check(String bookID)
     {
         return search(bookID) != null;
     }
@@ -59,4 +59,3 @@ public class BookDB
         return bookSet;
     }
 }
-

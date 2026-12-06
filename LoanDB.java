@@ -8,7 +8,7 @@ import java.util.HashMap;
  */
 public class LoanDB
 {
-    private HashMap<Integer, Loan> loanMap = new HashMap<>();
+    private HashMap<String, Loan> loanMap = new HashMap<>();
 
     /**
      * 대출 객체 저장 메소드
@@ -16,7 +16,7 @@ public class LoanDB
      * @param bookID 도서 등록번호
      * @param loan 대출 객체
      */
-    public void save(int bookID, Loan loan)
+    public void save(String bookID, Loan loan)
     {
         loanMap.put(bookID, loan);
     }
@@ -27,20 +27,18 @@ public class LoanDB
      * @param bookID 도서 등록번호
      * @return Loan 대출 객체
      */
-    public Loan getLoan(int bookID)
+    public Loan getLoan(String bookID)
     {
         return loanMap.get(bookID);
     }
 
     /**
-     * Loan 객체 삭제 메소드
+     * 도서 등록번호를 이용한 Loan 객체 삭제 메소드
      *
-     * @param loan 삭제할 대출 객체
+     * @param bookID 도서 등록번호
      */
-    public void delete(Loan loan)
+    public void delete(String bookID)
     {
-        loanMap.values().remove(loan);
+        loanMap.remove(bookID);
     }
 }
-
-

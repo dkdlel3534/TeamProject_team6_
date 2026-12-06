@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public class Return
 {
     private String stID;
-    private int bookID;
+    private String bookID;
     private LocalDate loanDate;
     private LocalDate returnDate;
     private boolean resultOverdue;
@@ -23,7 +23,7 @@ public class Return
      * @param returnDate 실제 반납일
      * @param resultOverdue 연체 여부
      */
-    public Return(String stID, int bookID, LocalDate loanDate,
+    public Return(String stID, String bookID, LocalDate loanDate,
     LocalDate returnDate, boolean resultOverdue)
     {
         this.stID = stID;
