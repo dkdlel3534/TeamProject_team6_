@@ -48,6 +48,15 @@ public class BookDB
     {
         bookSet.add(book);
     }
-}
 
+    /**
+     * 등록된 전체 도서 목록을 반환하는 메소드
+     *
+     * @return 등록된 도서 목록
+     */
+    public TreeSet<Book> getBookSet()
+    {
+        return bookSet;
+    }
+}
 

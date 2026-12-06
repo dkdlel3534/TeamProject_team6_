@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.*;
 
 /**
  * 도서관관리시스템 클래스
@@ -103,6 +104,11 @@ public class NewLibMS
         }
     }
 
+    /**
+     * 대출한 책을 반납하는 메소드
+     *
+     * @param bookID 책 등록번호
+     */
     public void returnBook(int bookID)
     {
         Book book = bookDB.search(bookID);
@@ -149,5 +155,27 @@ public class NewLibMS
         loanDB.delete(loan);
 
         System.out.println("도서 반납이 완료되었습니다.");
+    }
+
+    /**
+     * 대출 가능한 책 목록을 출력하는 메소드
+     */
+    public void displayBooksForLoan()
+    {
+        TreeSet<Book> bookSet = bookDB.getBookSet();
+
+        if (bookSet.isEmpty()) {
+            System.out.println("등록된 책이 없습니다.");
+            return;
+        }
+
+        boolean result = false;
+
+        for (Book book : bookSet) {
+            if (book.check() == true) {
+                book.display();
+                result = true;
+            }
+        }
     }
 }
