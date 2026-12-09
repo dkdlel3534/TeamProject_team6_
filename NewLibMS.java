@@ -5,7 +5,7 @@ import java.util.*;
  * 도서관관리시스템 클래스
  *
  * @author (2025320070 복창희)
- * @version (2026.11.26)
+ * @version (2026.12.09)
  */
 public class NewLibMS
 {
@@ -164,7 +164,7 @@ public class NewLibMS
     {
         TreeSet<Book> bookSet = bookDB.getBookSet();
 
-        if (bookSet.isEmpty()) {
+        if (bookSet.size() == 0) {
             System.out.println("등록된 책이 없습니다.");
             return;
         }
@@ -183,7 +183,7 @@ public class NewLibMS
     {
         TreeSet<Book> bookSet = bookDB.getBookSet();
 
-        if (bookSet.isEmpty()) {
+        if (bookSet.size() == 0) {
             System.out.println("등록된 책이 없습니다.");
             return;
         }
@@ -193,5 +193,109 @@ public class NewLibMS
                 book.display();
             }
         }
+    }
+
+    /**
+     * 반납 기록을 바탕으로 책벌레(Bookworm) TOP 5와 베스트셀러(Bestseller) TOP 5를 만드는 메소드
+     * (반납 횟수가 많은 순서, 횟수가 같으면 ID가 작은 순서)
+     *
+     * @return 화면에 표시할 랭킹 결과
+     */
+    public String displayRanking()
+    {
+        ArrayList<Return> returnList = returnDB.getReturnList();
+
+        if (returnList.size() == 0) {
+            return ">>반납 기록이 없어 랭킹을 표시할 수 없습니다.";
+        }
+
+        ArrayList<String> stIDList = new ArrayList<String>();
+        ArrayList<Integer> userCountList = new ArrayList<Integer>();
+        ArrayList<String> bookIDList = new ArrayList<String>();
+        ArrayList<Integer> bookCountList = new ArrayList<Integer>();
+
+        // 1. 반납 기록을 하나씩 보면서 User별, Book별 반납 횟수를 센다
+        for (Return returned : returnList) {
+            String stID = returned.getStID();
+            String bookID = returned.getBookID();
+
+            int userIndex = -1;
+            for (int i = 0; i < stIDList.size(); i++) {
+                if (stIDList.get(i).equals(stID)) {
+                    userIndex = i;
+                }
+            }
+            if (userIndex == -1) {
+                stIDList.add(stID);
+                userCountList.add(1);
+            }
+            else {
+                userCountList.set(userIndex, userCountList.get(userIndex) + 1);
+            }
+
+            int bookIndex = -1;
+            for (int i = 0; i < bookIDList.size(); i++) {
+                if (bookIDList.get(i).equals(bookID)) {
+                    bookIndex = i;
+                }
+            }
+            if (bookIndex == -1) {
+                bookIDList.add(bookID);
+                bookCountList.add(1);
+            }
+            else {
+                bookCountList.set(bookIndex, bookCountList.get(bookIndex) + 1);
+            }
+        }
+
+        // 2. 횟수가 가장 많은 User를 찾아 출력하고 지우는 것을 5번 반복한다
+        String list = "----- Bookworm TOP 5 -----";
+
+        for (int rank = 1; rank <= 5 && stIDList.size() > 0; rank++) {
+            int best = 0;
+            for (int i = 1; i < stIDList.size(); i++) {
+                int count = userCountList.get(i);
+                int bestCount = userCountList.get(best);
+
+                if (count > bestCount) {
+                    best = i;
+                }
+                else if (count == bestCount && stIDList.get(i).compareTo(stIDList.get(best)) < 0) {
+                    best = i;
+                }
+            }
+
+            User user = userDB.search(stIDList.get(best));
+            list = list + "\n" + rank + "위 " + stIDList.get(best) + " - " + userCountList.get(best) + "회";
+
+            stIDList.remove(best);
+            userCountList.remove(best);
+        }
+
+        // 3. 횟수가 가장 많은 Book을 찾아 출력하고 지우는 것을 5번 반복한다
+        list = list + "\n----- Bestseller TOP 5 -----";
+
+        for (int rank = 1; rank <= 5 && bookIDList.size() > 0; rank++) {
+            int best = 0;
+            for (int i = 1; i < bookIDList.size(); i++) {
+                int count = bookCountList.get(i);
+                int bestCount = bookCountList.get(best);
+
+                if (count > bestCount) {
+                    best = i;
+                }
+                else if (count == bestCount && Integer.parseInt(bookIDList.get(i)) < Integer.parseInt(bookIDList.get(best))) {
+                    best = i;
+                }
+            }
+
+            Book book = bookDB.search(bookIDList.get(best));
+            list = list + "\n" + rank + "위 " + bookIDList.get(best) + " - " + bookCountList.get(best) + "회";
+
+            bookIDList.remove(best);
+            bookCountList.remove(best);
+        }
+
+        return list;
     }
 }

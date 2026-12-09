@@ -5,7 +5,7 @@ import java.util.Comparator;
  * 책 데이터베이스 클래스
  *
  * @author (2025320070 복창희)
- * @version (2026.11.26)
+ * @version (2026.12.06)
  */
 public class BookDB
 {

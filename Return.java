@@ -1,10 +1,11 @@
+
 import java.time.LocalDate;
 
 /**
  * 반납 객체를 생성하는 클래스
  *
  * @author (2025320070 복창희)
- * @version (2026.11.26)
+ * @version (2026.12.09)
  */
 public class Return
 {
@@ -43,5 +44,25 @@ public class Return
         System.out.println("대출일: " + loanDate);
         System.out.println("실제 반납일: " + returnDate);
         System.out.println("연체 여부: " + resultOverdue);
+    }
+
+    /**
+     * 이용자 학번을 반환하는 메소드
+     *
+     * @return 이용자 학번
+     */
+    public String getStID()
+    {
+        return stID;
+    }
+
+    /**
+     * 도서 등록번호를 반환하는 메소드
+     *
+     * @return 도서 등록번호
+     */
+    public String getBookID()
+    {
+        return bookID;
     }
 }
